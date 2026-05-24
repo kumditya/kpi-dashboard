@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Dashboard Demo</title>
+<style>
+body { font-family: Arial; margin: 0; background: #f5f7fa; }
+header { background: #1f4e79; color: white; padding: 15px; text-align: center; }
+.container { padding: 20px; }
+.cards { display: flex; gap: 15px; flex-wrap: wrap; }
+.card { background: white; padding: 20px; border-radius: 8px; width: 22%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+.button-group button { margin: 5px; padding: 10px 15px; border: none; background: #1f4e79; color: white; border-radius: 5px; cursor: pointer; }
+.button-group button:hover { background: #163b5c; }
+.section { margin-top: 30px; }
+.bar { background: #ddd; border-radius: 5px; margin: 8px 0; }
+.bar div { height: 20px; border-radius: 5px; }
+.high { background: red; }
+.medium { background: orange; }
+.low { background: green; }
+</style>
+<script>
+function showSequence(step) {
+    const data = {
+        total: 1200,
+        success: 1020,
+        fallout: 180,
+        rate: "85%"
+    };
+
+    if (step === 1) document.getElementById('total').innerText = data.total;
+    if (step === 2) document.getElementById('success').innerText = data.success;
+    if (step === 3) document.getElementById('fallout').innerText = data.fallout;
+    if (step === 4) document.getElementById('rate').innerText = data.rate;
+    if (step === 5) document.getElementById('dept').style.display = 'block';
+}
+</script>
+</head>
+<body>
+<header>
+<h2>KPI Reporting Dashboard - Demo</h2>
+<p>Interactive Walkthrough (3–5 Minute Demo)</p>
+</header>
+
+<div class="container">
+
+<div class="button-group">
+<button onclick="showSequence(1)">Total Orders</button>
+<button onclick="showSequence(2)">Successfully Processed</button>
+<button onclick="showSequence(3)">Fallout Orders</button>
+<button onclick="showSequence(4)">Success Rate</button>
+<button onclick="showSequence(5)">Department Analysis</button>
+</div>
+
+<div class="cards">
+<div class="card"><h3>Total Orders</h3><p id="total">--</p></div>
+<div class="card"><h3>Successful</h3><p id="success">--</p></div>
+<div class="card"><h3>Fallouts</h3><p id="fallout">--</p></div>
+<div class="card"><h3>Success Rate</h3><p id="rate">--</p></div>
+</div>
+
+<div id="dept" class="section" style="display:none;">
+<h3>Department-wise Fallout Analysis</h3>
+<p>Sorted by highest impact & highlighted problem areas</p>
+
+<div class="bar"><div class="high" style="width:80%">Operations - 80</div></div>
+<div class="bar"><div class="medium" style="width:60%">Sales - 60</div></div>
+<div class="bar"><div class="low" style="width:30%">Customer Service - 30</div></div>
+</div>
+
+</div>
+
+</body>
+</html>
